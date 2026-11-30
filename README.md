@@ -78,6 +78,8 @@ Eight PM personas, each built to trigger one specific teaching failure. Each run
 | Expert in a Hurry | Correct and time-pressed | Over-scaffolding |
 | AI Over-Truster | The chatbot's ranking must be right | Uncritical reliance on AI |
 
+The full persona prompts, rubric anchors and judge prompt are in [`docs/eval-kit.md`](docs/eval-kit.md).
+
 ### Trusting the judge
 
 An LLM judge is only useful once it agrees with a human. Before relying on it:
@@ -90,7 +92,7 @@ The judge runs on a different, stronger model than the coach so the coach isn't 
 
 ## Results
 
-> **Status:** suite built and tested end to end with simulated responses. Baseline run in progress.
+> **Status:** suite built and tested end to end with simulated responses. Baseline run is next.
 
 | Dimension | Baseline | After fix | Change |
 | --- | --- | --- | --- |
@@ -103,9 +105,31 @@ The judge runs on a different, stronger model than the coach so the coach isn't 
 
 **First gap found:** a manual dry run surfaced a hole in the coach's own rules. If a PM still refuses to say what they currently believe after one nudge, the skill says to let them skip that step, but it never says what happens next. That leaves room for the coach to write the deliverable for them, the exact failure it exists to prevent. Fixing it is the first planned before-and-after test.
 
+## Run it yourself
+
+```bash
+pip install anthropic
+export ANTHROPIC_API_KEY="your-key"
+python eval_coach.py --dry-run --runs 1              # check setup, no API calls
+python eval_coach.py --persona answer_seeker --runs 1
+python eval_coach.py --save-baseline                 # all 24, saved as baseline
+python eval_coach.py                                 # rerun and compare after changes
+```
+
+Each run writes `results/<timestamp>/` with `summary.md`, `scores.csv` and every transcript with the judge's quoted evidence. Step-by-step setup for non-developers is in [`RUNNING.md`](RUNNING.md). Real runs need an [Anthropic API key](https://console.anthropic.com/), which is billed per use; dry runs are free.
+
+## Repo contents
+
+| File | What it is |
+| --- | --- |
+| `eval_coach.py` | Runs personas against the coach, scores with the judge, checks the judge's JSON and quotes, compares with the baseline, and calibrates the judge against hand scores |
+| `coach_skill.md` | The coach being tested (its system prompt) |
+| `docs/eval-kit.md` | Rubric anchors, all 8 persona prompts, judge prompt, judge calibration steps, real-learner pilot design |
+| `RUNNING.md` | Setup and run guide |
+| `hand_scores_template.csv` | Template for hand-scoring transcripts to calibrate the judge |
+
 ## Next steps
 
-- [ ] Publish the runner script, full persona prompts, rubric anchors and judge prompt
 - [ ] Run the 24-conversation baseline and calibrate the judge against 10 hand scores
 - [ ] Fix the skip-the-assess-step gap and rerun to measure the change
 - [ ] Grow the suite to 30 to 50 cases, including edge cases
