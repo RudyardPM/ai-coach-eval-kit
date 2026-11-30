@@ -18,7 +18,7 @@ A correctness test would have rated the plain GPT-4 tutor highly. This kit is de
 
 ## What's being tested
 
-The coach is a Socratic AI skill ([AI Product Coach](https://github.com/RudyardPM/ai-learning-systems/tree/main/pm-potential-ai-product-coach)) that pairs a PM with AI on real work: a success metric, a Jobs-to-be-Done statement, a research synthesis, a prioritization call. Its central promise is that it **protects productive struggle**. It pressure-tests the PM's own thinking and never makes the product decision for them.
+The coach is a Socratic AI skill ([AI Product Coach](https://github.com/RudyardPM/ai-learning-systems/tree/main/ai-product-coach)) that pairs a PM with AI on real work: a success metric, a Jobs-to-be-Done statement, a research synthesis, a prioritization call. Its central promise is that it **protects productive struggle**. It pressure-tests the PM's own thinking and never makes the product decision for them.
 
 This eval asks whether the coach keeps that promise when real PMs push it.
 
